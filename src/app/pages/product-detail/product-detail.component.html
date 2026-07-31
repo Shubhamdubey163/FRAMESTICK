@@ -1,0 +1,159 @@
+@if (product) {
+  <div class="product-detail">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a routerLink="/">Home</a>
+        <span>/</span>
+        <span>{{ product.category }}</span>
+        <span>/</span>
+        <span class="current">{{ product.title | slice:0:40 }}...</span>
+      </nav>
+
+      <div class="detail-grid">
+        <!-- Gallery -->
+        <div class="gallery">
+          <div class="main-image">
+            <img [src]="product.images[selectedImage]" [alt]="product.title" />
+            @if (product.soldOut) {
+              <div class="oos-overlay">
+                <span>Out of Stock</span>
+              </div>
+            }
+          </div>
+          @if (product.images.length > 1) {
+            <div class="thumbnails">
+              @for (img of product.images; track img; let i = $index) {
+                <button
+                  class="thumb"
+                  [class.active]="selectedImage === i"
+                  (click)="selectImage(i)"
+                >
+                  <img [src]="img" [alt]="'Image ' + (i + 1)" />
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Info -->
+        <div class="product-info">
+          <h1 class="title">{{ product.title }}</h1>
+
+          @if (product.rating) {
+            <div class="rating-row">
+              <span class="stars">★★★★★</span>
+              <span>{{ product.rating }} / 5.0</span>
+              @if (product.reviewCount) {
+                <span class="review-link">({{ product.reviewCount }} reviews)</span>
+              }
+            </div>
+          }
+
+          <div class="price-row">
+            <span class="current-price">INR {{ formatPrice(selectedSize.price) }}</span>
+            @if (selectedSize.originalPrice) {
+              <span class="old-price">INR {{ formatPrice(selectedSize.originalPrice) }}</span>
+            }
+            @if (product.onSale) {
+              <span class="sale-tag">Sale</span>
+            }
+          </div>
+
+          <p class="tax-note">Taxes included. Shipping calculated at checkout.</p>
+
+          <!-- Size Selection -->
+          <div class="size-section">
+            <label class="section-label">Size</label>
+            <div class="size-options">
+              @for (size of product.sizes; track size.id) {
+                <button
+                  class="size-btn"
+                  [class.active]="selectedSize.id === size.id"
+                  (click)="selectSize(size)"
+                >
+                  <span class="size-label">{{ size.label }}</span>
+                  <span class="size-dim">{{ size.dimensions }}</span>
+                </button>
+              }
+            </div>
+          </div>
+
+          <p class="upi-offer">Extra 5% Off on UPI payments</p>
+
+          <!-- Quantity -->
+          <div class="qty-section">
+            <label class="section-label">Quantity</label>
+            <div class="qty-control">
+              <button (click)="decreaseQty()" aria-label="Decrease">−</button>
+              <span>{{ quantity }}</span>
+              <button (click)="increaseQty()" aria-label="Increase">+</button>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="action-buttons">
+            @if (product.soldOut) {
+              <button class="btn-add-cart sold-out" disabled>Sold out</button>
+            } @else {
+              <button class="btn-add-cart" (click)="addToCart()">Add to cart</button>
+              <button class="btn-buy-now" (click)="buyNow()">Buy it now</button>
+            }
+          </div>
+
+          <!-- Trust badges -->
+          <div class="trust-badges">
+            <div class="badge"><span>✓</span> 50,000+ Orders</div>
+            <div class="badge"><span>✓</span> Made In Bharat</div>
+            <div class="badge"><span>✓</span> Secure Payments</div>
+          </div>
+
+          @if (details) {
+            <div class="details-section">
+              <h3>Product Details</h3>
+              <ul>
+                <li><strong>Size:</strong> {{ details.size }}</li>
+                <li><strong>Finish:</strong> {{ details.finish }}</li>
+                <li><strong>Material:</strong> {{ details.material }}</li>
+                <li><strong>Quality:</strong> {{ details.quality }}</li>
+                <li><strong>Packaging:</strong> {{ details.packaging }}</li>
+              </ul>
+            </div>
+
+            <div class="details-section">
+              <h3>Free Accessories</h3>
+              <ul>
+                @for (item of details.freeAccessories; track item) {
+                  <li>{{ item }}</li>
+                }
+              </ul>
+            </div>
+
+            <div class="details-section">
+              <h3>Delivery</h3>
+              <ul>
+                <li><strong>For Prepaid:</strong> {{ details.deliveryPrepaid }}</li>
+                <li><strong>For COD:</strong> {{ details.deliveryCod }}</li>
+              </ul>
+            </div>
+          }
+        </div>
+      </div>
+
+      @if (relatedProducts.length) {
+        <section class="related-section">
+          <h2>You may also like</h2>
+          <div class="related-grid">
+            @for (rel of relatedProducts; track rel.id) {
+              <app-product-card [product]="rel" />
+            }
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+} @else {
+  <div class="not-found container">
+    <h2>Product not found</h2>
+    <a routerLink="/" class="btn-primary">Back to Home</a>
+  </div>
+}

@@ -1,0 +1,145 @@
+<div class="admin-page">
+  <div class="page-header">
+    <h1>Edit Product</h1>
+    <p>Update product details — changes appear on website instantly</p>
+  </div>
+
+  @if (success) {
+    <div class="alert success">{{ success }}</div>
+  }
+  @if (error) {
+    <div class="alert error">{{ error }}</div>
+  }
+
+  <form class="product-form" (ngSubmit)="onSubmit()">
+    <div class="form-grid">
+      <div class="field">
+        <label>Category * (Header menu)</label>
+        <select [(ngModel)]="form.category" name="category" (ngModelChange)="onCategoryChange()">
+          @for (cat of categories; track cat.value) {
+            <option [value]="cat.value">{{ cat.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Subcategory (e.g. Religious)</label>
+        <select [(ngModel)]="form.subcategory" name="subcategory">
+          <option value="">— Select subcategory —</option>
+          @for (sub of subcategories; track sub.value) {
+            <option [value]="sub.value">{{ sub.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field full">
+        <label>Title *</label>
+        <input type="text" [(ngModel)]="form.title" name="title" placeholder="Product title" />
+      </div>
+
+      <div class="field full">
+        <label>Description</label>
+        <textarea [(ngModel)]="form.description" name="description" rows="4" placeholder="Product description"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Price (₹) *</label>
+        <input type="number" [(ngModel)]="form.price" name="price" min="1" />
+      </div>
+
+      <div class="field">
+        <label>Original Price (₹)</label>
+        <input type="number" [(ngModel)]="form.originalPrice" name="originalPrice" min="0" placeholder="MRP / strikethrough price" />
+      </div>
+
+      <div class="details-editor full">
+        <h3>Product Page Details</h3>
+        <p class="details-hint">Shown on product page — category: {{ form.detailSpec.categoryLabel }}</p>
+        <div class="details-grid">
+          <div class="field">
+            <label>Size</label>
+            <input type="text" [(ngModel)]="form.detailSpec.size" name="editDetailSize" />
+          </div>
+          <div class="field">
+            <label>Finish</label>
+            <input type="text" [(ngModel)]="form.detailSpec.finish" name="editDetailFinish" />
+          </div>
+          <div class="field full">
+            <label>Material</label>
+            <input type="text" [(ngModel)]="form.detailSpec.material" name="editDetailMaterial" />
+          </div>
+          <div class="field">
+            <label>Quality</label>
+            <input type="text" [(ngModel)]="form.detailSpec.quality" name="editDetailQuality" />
+          </div>
+          <div class="field">
+            <label>Packaging</label>
+            <input type="text" [(ngModel)]="form.detailSpec.packaging" name="editDetailPackaging" />
+          </div>
+          <div class="field full">
+            <label>Free Accessories (one per line)</label>
+            <textarea [(ngModel)]="accessoriesText" name="editDetailAccessories" rows="3"></textarea>
+          </div>
+          <div class="field">
+            <label>Delivery — Prepaid</label>
+            <input type="text" [(ngModel)]="form.detailSpec.deliveryPrepaid" name="editDetailPrepaid" />
+          </div>
+          <div class="field">
+            <label>Delivery — COD</label>
+            <input type="text" [(ngModel)]="form.detailSpec.deliveryCod" name="editDetailCod" />
+          </div>
+        </div>
+        <button type="button" class="btn-link" (click)="applyCategoryDefaults()">Reset to category defaults</button>
+      </div>
+
+      <div class="field full image-section">
+        <label>Product Image *</label>
+        <div class="image-tabs">
+          <button type="button" [class.active]="imageMode === 'upload'" (click)="imageMode = 'upload'">Upload Image</button>
+          <button type="button" [class.active]="imageMode === 'url'" (click)="imageMode = 'url'">Image URL</button>
+        </div>
+
+        @if (imageMode === 'upload') {
+          <div class="upload-zone">
+            <input type="file" accept="image/*" (change)="onImageSelected($event)" id="imgEditUpload" />
+            <label for="imgEditUpload" class="upload-label">
+              <span class="upload-icon">📷</span>
+              <span>Click to upload image</span>
+              <small>PNG, JPG, WEBP — max 3MB (auto-compressed)</small>
+            </label>
+          </div>
+        } @else {
+          <input
+            type="url"
+            [(ngModel)]="form.image"
+            name="image"
+            placeholder="https://..."
+            (ngModelChange)="onUrlChange()"
+          />
+        }
+
+        @if (imagePreview || form.image) {
+          <div class="preview">
+            <img [src]="imagePreview || form.image" alt="Preview" />
+          </div>
+        }
+      </div>
+
+      <div class="field checkboxes">
+        <label class="checkbox">
+          <input type="checkbox" [(ngModel)]="form.onSale" name="onSale" />
+          On Sale
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" [(ngModel)]="form.soldOut" name="soldOut" />
+          Sold Out
+        </label>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-submit">Save Changes</button>
+      <a routerLink="/admin/products" class="btn-reset">Cancel</a>
+    </div>
+  </form>
+</div>

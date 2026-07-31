@@ -1,0 +1,46 @@
+@import '../admin-menus/admin-menus.component.scss';
+
+.hint { font-size: 0.8rem; color: #666; margin-top: 8px; }
+
+.item-body {
+  flex: 1;
+  input {
+    width: 100%; background: transparent; border: none; color: #fff;
+    font-size: 0.95rem; font-weight: 600; padding: 0; margin-bottom: 4px;
+    &:focus { outline: none; border-bottom: 1px solid var(--primary-yellow); }
+  }
+  .display-label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  small { color: #7ec8e3; font-size: 0.75rem; }
+}
+
+.btn-edit {
+  padding: 6px 12px;
+  border: 1px solid #2a2a38;
+  border-radius: 6px;
+  background: #0d0d12;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  &.save {
+    background: var(--primary-yellow);
+    color: #000;
+    border-color: var(--primary-yellow);
+  }
+  &.cancel:hover { border-color: #888; color: #888; }
+  &:not(.save):hover { border-color: var(--primary-yellow); color: var(--primary-yellow); }
+}
+
+.add-row {
+  display: flex; gap: 10px;
+  input {
+    flex: 1; padding: 10px 12px; background: #0d0d12;
+    border: 1px solid #2a2a38; border-radius: 6px; color: #fff;
+  }
+}

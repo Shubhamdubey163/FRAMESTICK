@@ -1,0 +1,135 @@
+<div class="admin-page">
+  <div class="page-header row">
+    <div>
+      <h1>Top Offers</h1>
+      <p>
+        <strong>Show</strong> = website pe dikhe ·
+        <strong>Active</strong> = coupon apply ho (Show off rakh ke bhi secret code de sakte ho)
+      </p>
+    </div>
+    <button class="btn-reset" (click)="reset()">Reset Default</button>
+  </div>
+
+  @if (success) { <div class="alert success">{{ success }}</div> }
+
+  <div class="add-card">
+    <h2>Add Offer</h2>
+    <div class="add-row">
+      <input type="text" [(ngModel)]="newText" placeholder="e.g. BUY 6 GET 20% OFF / Next purchase 50% off" />
+    </div>
+    <div class="add-row secondary">
+      <input
+        type="text"
+        [(ngModel)]="newCouponCode"
+        placeholder="Coupon code (optional) e.g. NEXT50"
+        class="code-input"
+      />
+      <input
+        type="number"
+        [(ngModel)]="newDiscountPercent"
+        placeholder="% off"
+        min="1"
+        max="100"
+        class="percent-input"
+      />
+    </div>
+    <div class="flags-row">
+      <label class="toggle">
+        <input type="checkbox" [(ngModel)]="newShow" />
+        Show on website?
+      </label>
+      <label class="toggle">
+        <input type="checkbox" [(ngModel)]="newActive" />
+        Active (apply coupon)?
+      </label>
+    </div>
+    <p class="hint">
+      Example: Show OFF + Active ON + code NEXT50 + 50% — website pe nahi dikhega, note me code de doge to cart me apply ho jayega.
+    </p>
+    <button class="btn-add" (click)="add()">Add Offer</button>
+  </div>
+
+  <div class="preview-bar">
+    <span class="preview-label">Website top bar preview (Show ON only):</span>
+    <div class="marquee-preview">
+      @for (o of offers; track o.id) {
+        @if (o.show) {
+          <span>{{ o.text }}</span>
+          <span class="dot">•</span>
+        }
+      }
+      @if (!hasVisibleOffers) {
+        <span class="empty">No public offers</span>
+      }
+    </div>
+  </div>
+
+  <div class="list">
+    @for (offer of offers; track offer.id; let i = $index) {
+      <div class="item-card" [class.hidden-offer]="!offer.show" [class.inactive-offer]="!offer.active">
+        @if (isEditing(offer.id)) {
+          <div class="edit-block">
+            <input [(ngModel)]="editText" placeholder="Offer text" />
+            <div class="add-row secondary">
+              <input [(ngModel)]="editCouponCode" placeholder="Coupon code" class="code-input" />
+              <input
+                type="number"
+                [(ngModel)]="editDiscountPercent"
+                placeholder="% off"
+                min="1"
+                max="100"
+                class="percent-input"
+              />
+            </div>
+            <div class="flags-row">
+              <label class="toggle">
+                <input type="checkbox" [(ngModel)]="editShow" />
+                Show
+              </label>
+              <label class="toggle">
+                <input type="checkbox" [(ngModel)]="editActive" />
+                Active
+              </label>
+            </div>
+            <div class="edit-actions">
+              <button class="btn-edit save" (click)="saveEdit(offer.id)">Save</button>
+              <button class="btn-edit cancel" (click)="cancelEdit()">Cancel</button>
+            </div>
+          </div>
+        } @else {
+          <div class="offer-body">
+            <span class="display-text">{{ offer.text }}</span>
+            <div class="meta">
+              @if (offer.couponCode) {
+                <span class="badge code">Code: {{ offer.couponCode }}</span>
+              }
+              @if (offer.discountPercent) {
+                <span class="badge pct">{{ offer.discountPercent }}% off</span>
+              }
+              @if (!offer.show && offer.active) {
+                <span class="badge private">Hidden + Active</span>
+              }
+            </div>
+          </div>
+          <button class="btn-edit" (click)="startEdit(offer)">Edit</button>
+        }
+
+        @if (!isEditing(offer.id)) {
+          <div class="status-toggles">
+            <label class="toggle-pill" [class.on]="offer.show" title="Website pe dikhe ya nahi">
+              <input type="checkbox" [checked]="offer.show" (change)="toggleShow(offer.id)" />
+              <span>Show {{ offer.show ? 'ON' : 'OFF' }}</span>
+            </label>
+            <label class="toggle-pill active-pill" [class.on]="offer.active" title="Coupon apply ho ya nahi">
+              <input type="checkbox" [checked]="offer.active" (change)="toggleActive(offer.id)" />
+              <span>Active {{ offer.active ? 'ON' : 'OFF' }}</span>
+            </label>
+          </div>
+          <button (click)="moveUp(offer.id)" [disabled]="i === 0">↑</button>
+          <button (click)="moveDown(offer.id)" [disabled]="i === offers.length - 1">↓</button>
+          <button class="del" (click)="delete(offer.id)">✕</button>
+        }
+      </div>
+    }
+  </div>
+</div>

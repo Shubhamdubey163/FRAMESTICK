@@ -1,0 +1,82 @@
+<div class="admin-page">
+  <div class="page-header row">
+    <div>
+      <h1>Manage Banners</h1>
+      <p>Homepage banner carousel — 3 visible, auto scroll</p>
+    </div>
+    <button class="btn-reset" (click)="reset()">Reset Default</button>
+  </div>
+
+  @if (success) { <div class="alert success">{{ success }}</div> }
+  @if (error) { <div class="alert error">{{ error }}</div> }
+
+  <div class="add-card">
+    <h2>Add Banner</h2>
+    <div class="add-form">
+      <div class="field">
+        <label>Title (optional)</label>
+        <input type="text" [(ngModel)]="form.title" placeholder="Banner title" />
+      </div>
+      <div class="field">
+        <label>Link To</label>
+        <select [(ngModel)]="form.link">
+          @for (c of collections; track c.slug) {
+            <option [value]="'/collection/' + c.slug">{{ c.title }}</option>
+          }
+          <option value="/page/religious">Religious</option>
+          <option value="/offers">Offers</option>
+          <option value="/">Home</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label>Banner Image *</label>
+        <input type="file" accept="image/*" (change)="onImageSelected($event)" />
+        <input type="url" [(ngModel)]="form.image" placeholder="Or paste image URL" class="url-input" (ngModelChange)="onUrlChange()" />
+        @if (imagePreview || form.image) {
+          <div class="thumb-row">
+            <img class="preview-thumb" [src]="imagePreview || form.image" alt="Preview" />
+            <button type="button" class="btn-preview" (click)="openFormPreview()">Full Preview</button>
+          </div>
+        }
+      </div>
+      <button class="btn-add" (click)="addBanner()">Add Banner</button>
+    </div>
+  </div>
+
+  <div class="banner-grid">
+    @for (banner of banners; track banner.id; let i = $index) {
+      <div class="banner-card" [class.disabled]="!banner.enabled">
+        <img [src]="banner.image" [alt]="banner.title ?? 'Banner'" />
+        <div class="banner-info">
+          <strong>{{ banner.title || 'Banner ' + (i + 1) }}</strong>
+          <small>{{ banner.link }}</small>
+        </div>
+        <div class="banner-actions">
+          <button type="button" class="btn-preview-sm" (click)="openPreview(banner)">Preview</button>
+          <label class="toggle">
+            <input type="checkbox" [checked]="banner.enabled" (change)="toggle(banner.id)" />
+            Show
+          </label>
+          <button (click)="moveUp(banner.id)" [disabled]="i === 0">↑</button>
+          <button (click)="moveDown(banner.id)" [disabled]="i === banners.length - 1">↓</button>
+          <button class="del" (click)="deleteBanner(banner.id)">✕</button>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+
+@if (previewBanner) {
+  <div class="preview-modal" (click)="closePreview()">
+    <div class="preview-content" (click)="$event.stopPropagation()">
+      <button class="close-btn" (click)="closePreview()">✕</button>
+      <p class="preview-label">Homepage Preview — full banner</p>
+      <div class="preview-frame">
+        <img [src]="previewBanner.image" [alt]="previewBanner.title ?? 'Banner'" />
+        @if (previewBanner.title) {
+          <div class="preview-overlay">{{ previewBanner.title }}</div>
+        }
+      </div>
+    </div>
+  </div>
+}

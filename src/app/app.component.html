@@ -1,0 +1,12 @@
+@if (!isAdminRoute()) {
+  <app-top-marquee />
+  <app-header />
+}
+<main [class.admin-main]="isAdminRoute()">
+  <router-outlet />
+</main>
+@if (!isAdminRoute()) {
+  <app-footer />
+  <app-cart-drawer />
+}
+<app-confirm-dialog />

@@ -1,0 +1,38 @@
+.marquee-bar {
+  background: var(--primary-yellow);
+  color: var(--bg-black);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 8px 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+
+  @media (min-width: 768px) {
+    font-size: 0.85rem;
+    padding: 10px 0;
+  }
+}
+
+.marquee-track {
+  display: inline-flex;
+  animation: marquee 25s linear infinite;
+}
+
+.marquee-item {
+  padding: 0 24px;
+  text-transform: uppercase;
+}
+
+.marquee-dot {
+  opacity: 0.5;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

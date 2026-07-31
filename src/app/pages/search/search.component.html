@@ -1,0 +1,33 @@
+<div class="search-page">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a routerLink="/">Home</a>
+      <span>/</span>
+      <span>Search</span>
+    </nav>
+
+    <h1 class="page-title">
+      @if (query) {
+        Results for "{{ query }}"
+      } @else {
+        Search
+      }
+    </h1>
+
+    @if (!query) {
+      <p class="hint">Enter a search term in the header search bar.</p>
+    } @else if (results.length === 0) {
+      <div class="no-results">
+        <p>No products found for "{{ query }}".</p>
+        <a routerLink="/" class="btn-primary">Back to Home</a>
+      </div>
+    } @else {
+      <p class="result-count">{{ results.length }} product{{ results.length === 1 ? '' : 's' }} found</p>
+      <div class="product-grid">
+        @for (product of results; track product.id) {
+          <app-product-card [product]="product" [showRating]="!!product.rating" />
+        }
+      </div>
+    }
+  </div>
+</div>

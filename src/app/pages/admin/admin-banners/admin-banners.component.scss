@@ -1,0 +1,149 @@
+.admin-page { max-width: 960px; }
+
+.page-header {
+  margin-bottom: 24px;
+  h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 4px; }
+  p { color: #888; font-size: 0.9rem; }
+  &.row { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; }
+}
+
+.btn-reset, .btn-add {
+  padding: 10px 18px; border-radius: 6px; font-size: 0.85rem; cursor: pointer;
+}
+
+.btn-reset {
+  border: 1px solid #2a2a38; background: #16161f; color: #aaa;
+  &:hover { border-color: #ff6b6b; color: #ff6b6b; }
+}
+
+.btn-add {
+  background: var(--primary-yellow); color: #000; font-weight: 700; border: none;
+}
+
+.alert {
+  padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 0.9rem;
+  &.success { background: rgba(76,175,80,0.15); border: 1px solid #4caf50; color: #81c784; }
+  &.error { background: rgba(229,57,53,0.15); border: 1px solid #e53935; color: #ff6b6b; }
+}
+
+.add-card {
+  background: #16161f; border: 1px solid #2a2a38; border-radius: 12px;
+  padding: 20px; margin-bottom: 24px;
+  h2 { font-size: 1rem; margin-bottom: 16px; }
+}
+
+.add-form {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  .field.full { grid-column: 1 / -1; }
+  .field label { display: block; font-size: 0.8rem; color: #888; margin-bottom: 4px; }
+  .field input, .field select {
+    width: 100%; padding: 10px 12px; background: #0d0d12;
+    border: 1px solid #2a2a38; border-radius: 6px; color: #fff;
+  }
+  .url-input { margin-top: 8px; }
+  .preview { max-width: 200px; max-height: 120px; object-fit: cover; border-radius: 8px; margin-top: 10px; }
+}
+
+.banner-grid {
+  display: grid; grid-template-columns: 1fr;
+  gap: 12px;
+  @media (min-width: 640px) { grid-template-columns: 1fr 1fr; }
+}
+
+.banner-card {
+  background: #16161f; border: 1px solid #2a2a38; border-radius: 10px; overflow: hidden;
+  &.disabled { opacity: 0.5; }
+  img { width: 100%; height: 140px; object-fit: cover; }
+  .banner-info {
+    padding: 10px 14px;
+    strong { display: block; font-size: 0.9rem; }
+    small { color: #888; font-size: 0.75rem; }
+  }
+}
+
+.banner-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0 14px 14px;
+
+  .btn-preview-sm {
+    width: auto;
+    height: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    color: #aaa;
+    cursor: pointer;
+    input { accent-color: var(--primary-yellow); }
+  }
+
+  button:not(.btn-preview-sm) {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #2a2a38;
+    border-radius: 6px;
+    background: #0d0d12;
+    color: #fff;
+    cursor: pointer;
+    flex-shrink: 0;
+    &:hover:not(:disabled) { border-color: var(--primary-yellow); color: var(--primary-yellow); }
+    &:disabled { opacity: 0.3; }
+    &.del:hover { border-color: #ff6b6b; color: #ff6b6b; }
+  }
+}
+
+.thumb-row {
+  display: flex; align-items: center; gap: 12px; margin-top: 10px;
+}
+
+.preview-thumb {
+  max-width: 120px; max-height: 80px; object-fit: cover; border-radius: 6px;
+  border: 1px solid #2a2a38;
+}
+
+.btn-preview, .btn-preview-sm {
+  padding: 8px 14px; border: 1px solid #7c5cbf; border-radius: 6px;
+  background: rgba(124,92,191,0.15); color: #b39ddb; cursor: pointer; font-size: 0.8rem;
+  &:hover { background: rgba(124,92,191,0.3); }
+}
+
+.preview-modal {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+  z-index: 1000; display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+}
+
+.preview-content {
+  background: #16161f; border: 1px solid #2a2a38; border-radius: 12px;
+  padding: 20px; max-width: 900px; width: 100%; position: relative;
+}
+
+.close-btn {
+  position: absolute; top: 12px; right: 12px;
+  background: none; border: none; color: #fff; font-size: 1.2rem; cursor: pointer;
+}
+
+.preview-label {
+  font-size: 0.85rem; color: #888; margin-bottom: 12px;
+}
+
+.preview-frame {
+  position: relative; border-radius: 8px; overflow: hidden;
+  img { width: 100%; max-height: 70vh; object-fit: cover; display: block; }
+}
+
+.preview-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 20px; background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  color: #fff; font-weight: 700; font-size: 1.1rem;
+}

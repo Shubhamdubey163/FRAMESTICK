@@ -1,0 +1,50 @@
+<div class="admin-page">
+  <div class="page-header row">
+    <div>
+      <h1>Manage Subcategories</h1>
+      <p>Product themes (Religious, Gym…) — product add pe subcategory me dikhengi</p>
+    </div>
+    <button class="btn-reset" (click)="reset()">Reset Default</button>
+  </div>
+
+  @if (success) { <div class="alert success">{{ success }}</div> }
+
+  <div class="add-card">
+    <h2>Add Subcategory</h2>
+    <div class="add-row">
+      <input type="text" [(ngModel)]="newLabel" placeholder="e.g. Kids, Sports" />
+      <button class="btn-add" (click)="add()">Add</button>
+    </div>
+    <p class="hint">Auto page banega: /page/category-name</p>
+  </div>
+
+  <div class="list">
+    @for (item of items; track item.id; let i = $index) {
+      <div class="item-card" [class.disabled]="!item.enabled">
+        <span class="order">{{ i + 1 }}</span>
+        <div class="item-body">
+          @if (isEditing(item.id)) {
+            <input [(ngModel)]="editLabel" placeholder="Subcategory name" />
+            <small>/page/{{ item.slug }}</small>
+          } @else {
+            <span class="display-label">{{ item.label }}</span>
+            <small>/page/{{ item.slug }}</small>
+          }
+        </div>
+        @if (isEditing(item.id)) {
+          <button class="btn-edit save" (click)="saveEdit(item)">Save</button>
+          <button class="btn-edit cancel" (click)="cancelEdit()">Cancel</button>
+        } @else {
+          <button class="btn-edit" (click)="startEdit(item)">Edit</button>
+        }
+        <label class="toggle">
+          <input type="checkbox" [checked]="item.enabled" (change)="toggle(item.id)" />
+          Show
+        </label>
+        <button (click)="moveUp(item.id)" [disabled]="i === 0">↑</button>
+        <button (click)="moveDown(item.id)" [disabled]="i === items.length - 1">↓</button>
+        <button class="del" (click)="delete(item.id)">✕</button>
+      </div>
+    }
+  </div>
+</div>

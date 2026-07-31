@@ -1,0 +1,79 @@
+<div class="admin-page">
+  <div class="page-header row">
+    <div>
+      <h1>Products</h1>
+      <p>
+        {{ products.length }}
+        @if (searchQuery.trim()) {
+          of {{ totalCount }}
+        }
+        products
+      </p>
+    </div>
+    <a routerLink="/admin/products/add" class="btn-add">+ Add Product</a>
+  </div>
+
+  <div class="search-bar">
+    <input
+      type="search"
+      [(ngModel)]="searchQuery"
+      name="productSearch"
+      placeholder="Search by product name, category, subcategory, or ID…"
+      autocomplete="off"
+    />
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Image</th>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Subcategory</th>
+          <th>Price</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of products; track p.id) {
+          <tr>
+            <td class="id-cell">{{ p.id }}</td>
+            <td><img [src]="p.image" [alt]="p.title" class="thumb" /></td>
+            <td class="title-cell">{{ p.title | slice:0:50 }}...</td>
+            <td><span class="badge">{{ getCategoryLabel(p.category) }}</span></td>
+            <td><span class="badge sub">{{ getSubcategoryLabel(p.subcategory) }}</span></td>
+            <td>₹ {{ formatPrice(p.price) }}</td>
+            <td>
+              @if (p.soldOut) {
+                <span class="status sold-out">Sold Out</span>
+              } @else if (p.onSale) {
+                <span class="status sale">On Sale</span>
+              } @else {
+                <span class="status active">Active</span>
+              }
+            </td>
+            <td class="actions-cell">
+              <a [routerLink]="['/admin/products/edit', p.id]" class="btn-edit">Edit</a>
+              <button
+                type="button"
+                class="btn-stock"
+                [class.is-out]="p.soldOut"
+                (click)="toggleSoldOut(p.id)"
+              >
+                {{ p.soldOut ? 'Mark In Stock' : 'Out of Stock' }}
+              </button>
+              <button class="btn-delete" (click)="deleteProduct(p.id)">Delete</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="8" class="empty-cell">No products found</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

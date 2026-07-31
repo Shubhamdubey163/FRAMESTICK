@@ -1,0 +1,39 @@
+<nav class="page-submenu" aria-label="Categories">
+  <h3 class="submenu-title">Categories</h3>
+  <ul>
+    @if (showNested) {
+      <li class="parent-item">
+        <a
+          [routerLink]="linkFor(nestedParent!.slug)"
+          routerLinkActive="active"
+          [class.active]="activeSlug === nestedParent!.slug"
+        >
+          {{ nestedParent!.label }}
+        </a>
+      </li>
+      @for (item of nestedChildren; track item.id) {
+        <li class="child-item">
+          <a
+            [routerLink]="linkFor(item.slug)"
+            routerLinkActive="active"
+            [class.active]="activeSlug === item.slug"
+          >
+            {{ item.label }}
+          </a>
+        </li>
+      }
+    } @else {
+      @for (item of topLevelItems; track item.id) {
+        <li>
+          <a
+            [routerLink]="linkFor(item.slug)"
+            routerLinkActive="active"
+            [class.active]="activeSlug === item.slug"
+          >
+            {{ item.label }}
+          </a>
+        </li>
+      }
+    }
+  </ul>
+</nav>

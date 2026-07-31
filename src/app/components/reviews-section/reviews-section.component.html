@@ -1,0 +1,49 @@
+<section class="reviews-section" id="reviews">
+  <div class="container">
+    <h2 class="section-title">Stand With Your Own</h2>
+    <p class="review-count-badge">{{ totalReviews }} Reviews</p>
+
+    <div class="reviews-carousel">
+      <button class="nav-btn" (click)="prev()" aria-label="Previous reviews">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <div class="reviews-track">
+        @for (review of visibleReviews; track review.id) {
+          <div class="review-card">
+            <div class="review-header">
+              <img [src]="review.photo" [alt]="review.name" class="avatar" />
+              <div>
+                <strong class="reviewer-name">{{ review.name }}</strong>
+                <span class="review-date">{{ review.date }}</span>
+              </div>
+            </div>
+            <p class="review-text">{{ review.text }}</p>
+            <div class="review-stars">★★★★★</div>
+          </div>
+        }
+      </div>
+
+      <button class="nav-btn" (click)="next()" aria-label="Next reviews">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <div class="review-dots">
+      @for (review of reviews; track review.id; let i = $index) {
+        <button
+          class="dot"
+          [class.active]="i === currentIndex"
+          (click)="goTo(i)"
+          [attr.aria-label]="'Go to review ' + (i + 1)"
+        ></button>
+      }
+    </div>
+
+    <a routerLink="/reviews" class="btn-outline load-more">View All Reviews</a>
+  </div>
+</section>

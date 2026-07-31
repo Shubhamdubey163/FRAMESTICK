@@ -1,0 +1,48 @@
+<div class="product-card" [class.is-sold-out]="product.soldOut">
+  <a class="card-main" [routerLink]="['/product', product.slug]">
+    @if (product.onSale && !product.soldOut) {
+      <span class="sale-badge">Sale</span>
+    }
+    @if (product.soldOut) {
+      <span class="oos-badge">Out of Stock</span>
+    }
+
+    <div class="product-image">
+      <img [src]="product.image" [alt]="product.title" loading="lazy" />
+      @if (product.soldOut) {
+        <div class="oos-overlay">
+          <span>Out of Stock</span>
+        </div>
+      }
+    </div>
+
+    <div class="product-info">
+      <h3 class="product-title">{{ product.title }}</h3>
+
+      @if (showRating && product.rating) {
+        <div class="rating">
+          <span class="stars">{{ product.rating }} / 5.0</span>
+          @if (product.reviewCount) {
+            <span class="review-count">({{ product.reviewCount }})</span>
+          }
+        </div>
+      }
+
+      <div class="pricing">
+        <span class="sale-price">From {{ formatPrice(product.price) }} ₹</span>
+        @if (product.originalPrice) {
+          <span class="original-price">{{ formatPrice(product.originalPrice) }} ₹</span>
+        }
+      </div>
+    </div>
+  </a>
+
+  <div class="actions">
+    @if (product.soldOut) {
+      <span class="btn-add sold-out">Out of Stock</span>
+    } @else {
+      <a class="btn-add btn-choose" [routerLink]="['/product', product.slug]">Choose options</a>
+      <button type="button" class="btn-add btn-cart" (click)="addToCart($event)">Add to cart</button>
+    }
+  </div>
+</div>

@@ -1,0 +1,106 @@
+<div class="admin-page">
+  <div class="page-header row">
+    <div>
+      <h1>Manage Menu</h1>
+      <p>Website header menu — name + link</p>
+    </div>
+    <button class="btn-reset" (click)="reset()">Reset Default</button>
+  </div>
+
+  @if (success) { <div class="alert success">{{ success }}</div> }
+  @if (error) { <div class="alert error">{{ error }}</div> }
+
+  <div class="add-card">
+    <h2>Add Menu Item</h2>
+    <div class="link-mode">
+      <label><input type="radio" name="linkMode" value="custom" [(ngModel)]="linkMode" /> Create New Page (auto link)</label>
+      <label><input type="radio" name="linkMode" value="existing" [(ngModel)]="linkMode" /> Link to Existing</label>
+    </div>
+    <div class="add-form">
+      <div class="field">
+        <label>Menu Name *</label>
+        <input type="text" [(ngModel)]="newMenu.label" placeholder="e.g. Kids, Religious, Gym" />
+      </div>
+
+      @if (linkMode === 'existing') {
+        <div class="field">
+          <label>Link To</label>
+          <select [(ngModel)]="newMenu.route">
+            <optgroup label="Collections">
+              @for (c of collections; track c.slug) {
+                <option [value]="'/collection/' + c.slug">{{ c.title }}</option>
+              }
+            </optgroup>
+            <optgroup label="Custom Pages">
+              @for (p of customPages; track p.id) {
+                <option [value]="'/page/' + p.slug">{{ p.title }}</option>
+              }
+            </optgroup>
+            <optgroup label="Pages">
+              @for (p of pageOptions; track p.route) {
+                <option [value]="p.route">{{ p.label }}</option>
+              }
+            </optgroup>
+          </select>
+        </div>
+      } @else {
+        <div class="field hint-field">
+          <p>Page auto banega: <strong>/page/{{ getPreviewSlug() }}</strong></p>
+        </div>
+      }
+
+      <button class="btn-add" (click)="addMenu()">Add Menu</button>
+    </div>
+  </div>
+
+  <div class="list">
+    @for (menu of menus; track menu.id; let i = $index) {
+      <div class="item-card" [class.disabled]="!menu.enabled">
+        <span class="order">{{ i + 1 }}</span>
+        <div class="item-body">
+          @if (isEditing(menu.id)) {
+            <input class="title-input" [(ngModel)]="editLabel" placeholder="Menu name" />
+            <span class="route-text">{{ getRouteLabel(editRoute) }}</span>
+            @if (!isCustomRoute(editRoute)) {
+              <select [(ngModel)]="editRoute">
+                <optgroup label="Collections">
+                  @for (c of collections; track c.slug) {
+                    <option [value]="'/collection/' + c.slug">{{ c.title }}</option>
+                  }
+                </optgroup>
+                <optgroup label="Custom Pages">
+                  @for (p of customPages; track p.id) {
+                    <option [value]="'/page/' + p.slug">{{ p.title }}</option>
+                  }
+                </optgroup>
+                <optgroup label="Pages">
+                  @for (p of pageOptions; track p.route) {
+                    <option [value]="p.route">{{ p.label }}</option>
+                  }
+                </optgroup>
+              </select>
+            }
+          } @else {
+            <span class="display-label">{{ menu.label }}</span>
+            <span class="route-text">{{ getRouteLabel(menu.route) }}</span>
+          }
+        </div>
+        <div class="item-actions">
+          @if (isEditing(menu.id)) {
+            <button class="btn-edit save" (click)="saveEdit(menu)">Save</button>
+            <button class="btn-edit cancel" (click)="cancelEdit()">Cancel</button>
+          } @else {
+            <button class="btn-edit" (click)="startEdit(menu)">Edit</button>
+          }
+          <label class="toggle">
+            <input type="checkbox" [checked]="menu.enabled" (change)="toggle(menu.id)" />
+            {{ menu.enabled ? 'Visible' : 'Hidden' }}
+          </label>
+          <button (click)="moveUp(menu.id)" [disabled]="i === 0">↑</button>
+          <button (click)="moveDown(menu.id)" [disabled]="i === menus.length - 1">↓</button>
+          <button class="del" (click)="deleteMenu(menu.id)">✕</button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

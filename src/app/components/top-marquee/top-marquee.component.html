@@ -1,0 +1,12 @@
+<div class="marquee-bar">
+  <div class="marquee-track">
+    @for (item of announcements(); track item) {
+      <span class="marquee-item">{{ item }}</span>
+      <span class="marquee-dot">•</span>
+    }
+    @for (item of announcements(); track item + '-dup') {
+      <span class="marquee-item">{{ item }}</span>
+      <span class="marquee-dot">•</span>
+    }
+  </div>
+</div>

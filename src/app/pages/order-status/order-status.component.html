@@ -1,0 +1,42 @@
+<section class="order-status-page">
+  <div class="container">
+    @if (order) {
+      <nav class="breadcrumb">
+        <a routerLink="/">Home</a>
+        <span>/</span>
+        <span>Order Status</span>
+      </nav>
+
+      <h1>Order Status</h1>
+      <p class="order-ref">Order ID: <strong>{{ order.id }}</strong></p>
+      <p class="order-date">Placed on {{ formatDate(order.date) }}</p>
+
+      <div class="status-card" [class]="statusClass">
+        <span class="status-badge">{{ statusLabel }}</span>
+        <p class="status-message">{{ order.statusMessage }}</p>
+      </div>
+
+      <div class="order-summary">
+        <h2>Order Summary</h2>
+        @for (item of order.items; track item.productId) {
+          <div class="order-line">
+            <span>{{ item.title }} × {{ item.quantity }}</span>
+            <span>₹ {{ formatPrice(item.price * item.quantity) }}</span>
+          </div>
+        }
+        <div class="order-total">
+          <span>Total</span>
+          <span>₹ {{ formatPrice(order.total) }}</span>
+        </div>
+      </div>
+
+      <a routerLink="/" class="btn-primary">Back to Home</a>
+    } @else {
+      <div class="not-found">
+        <h2>Order Not Found</h2>
+        <p>We could not find an order with this ID. Please check the link and try again.</p>
+        <a routerLink="/" class="btn-primary">Back to Home</a>
+      </div>
+    }
+  </div>
+</section>

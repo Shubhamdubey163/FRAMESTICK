@@ -1,0 +1,41 @@
+<div class="offers-page">
+  <a routerLink="/reviews" class="trust-tab">
+    <span class="trust-star">★</span>
+    <span class="trust-text">Trust of 1000+ Reviews</span>
+  </a>
+
+  <div class="container">
+    <h1 class="page-title">Offers</h1>
+
+    <div class="offers-card">
+      <ul class="offers-list">
+        @for (offer of offers; track offer.title) {
+          <li class="offer-item" [class.highlight]="offer.highlight">
+            <span class="bullet"></span>
+            <p class="offer-text">
+              <strong>{{ offer.title }}</strong>
+              <span class="dash"> – </span>
+              <span class="desc">{{ offer.description }}</span>
+            </p>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="cta-wrap">
+      <a routerLink="/collection/posters" class="shop-btn">Shop Posters</a>
+    </div>
+
+    <div class="offer-badges">
+      <div class="badge">BUY 6 → 20% OFF</div>
+      <div class="badge">BUY 10 → 30% OFF</div>
+      <div class="badge">BUY 14 → 40% OFF</div>
+      <div class="badge">BUY 20 → 50% OFF</div>
+    </div>
+
+    <p class="reviews-note">
+      <span class="stars">★★★★★</span>
+      {{ totalReviews }}+ happy customers trust Poster Art
+    </p>
+  </div>
+</div>

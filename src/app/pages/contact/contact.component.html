@@ -1,0 +1,44 @@
+<section class="page-section">
+  <div class="container">
+    <h1>Contact Us</h1>
+    <p class="subtitle">We'd love to hear from you. Reach out for orders, support, or collaborations.</p>
+
+    <div class="contact-grid">
+      <form class="contact-form" (submit)="$event.preventDefault()">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="your@email.com" />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" placeholder="How can we help?"></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Send Message</button>
+      </form>
+
+      <div class="contact-info">
+        <div class="info-card">
+          <h3>Email</h3>
+          <p><a [href]="'mailto:' + content.contactEmail">{{ content.contactEmail }}</a></p>
+        </div>
+        <div class="info-card">
+          <h3>Phone</h3>
+          <p><a [href]="'tel:' + content.contactPhone">{{ content.contactPhone }}</a></p>
+        </div>
+        <div class="info-card">
+          <h3>Instagram</h3>
+          <p>{{ content.contactInstagram }}</p>
+        </div>
+        <div class="info-card">
+          <h3>Shipping</h3>
+          <p>{{ content.contactShippingNote }}</p>
+        </div>
+        <a routerLink="/" class="btn-outline">Back to Home</a>
+      </div>
+    </div>
+  </div>
+</section>

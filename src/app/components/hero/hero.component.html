@@ -1,0 +1,42 @@
+<section class="hero-banner-section">
+  @if (banners().length > 0) {
+    <div class="banner-carousel" [class.single]="banners().length === 1">
+      <div
+        class="banner-track"
+        [class.animate]="banners().length > 1"
+        [style.--duration.s]="animationDuration()"
+      >
+        <div class="banner-set">
+          @for (banner of banners(); track banner.id) {
+            <a class="banner-slide" [routerLink]="banner.link || '/'">
+              <img [src]="banner.image" [alt]="banner.title || 'Banner'" loading="lazy" />
+              @if (banner.title) {
+                <div class="banner-overlay">
+                  <span>{{ banner.title }}</span>
+                </div>
+              }
+            </a>
+          }
+        </div>
+        @if (banners().length > 1) {
+          <div class="banner-set" aria-hidden="true">
+            @for (banner of banners(); track banner.id + '-dup') {
+              <a class="banner-slide" [routerLink]="banner.link || '/'" tabindex="-1">
+                <img [src]="banner.image" [alt]="banner.title || 'Banner'" loading="lazy" />
+                @if (banner.title) {
+                  <div class="banner-overlay">
+                    <span>{{ banner.title }}</span>
+                  </div>
+                }
+              </a>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="banner-fallback">
+      <p>Add banners from Admin → Manage Banners</p>
+    </div>
+  }
+</section>

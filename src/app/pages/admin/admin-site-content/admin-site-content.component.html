@@ -1,0 +1,158 @@
+<div class="admin-page">
+  <div class="page-header row">
+    <div>
+      <h1>Footer & Pages</h1>
+      <p>Manage logo, SEO, footer, contact, and policy pages</p>
+    </div>
+    <button type="button" class="btn-reset" (click)="reset()">Reset Default</button>
+  </div>
+
+  @if (success) {
+    <div class="alert success">{{ success }}</div>
+  }
+  @if (error) {
+    <div class="alert error">{{ error }}</div>
+  }
+
+  <div class="tabs">
+    <button type="button" [class.active]="activeTab === 'brand'" (click)="activeTab = 'brand'">Logo & Brand</button>
+    <button type="button" [class.active]="activeTab === 'seo'" (click)="activeTab = 'seo'">SEO</button>
+    <button type="button" [class.active]="activeTab === 'footer'" (click)="activeTab = 'footer'">Footer</button>
+    <button type="button" [class.active]="activeTab === 'contact'" (click)="activeTab = 'contact'">Contact</button>
+    <button type="button" [class.active]="activeTab === 'refund'" (click)="activeTab = 'refund'">Refund Policy</button>
+    <button type="button" [class.active]="activeTab === 'privacy'" (click)="activeTab = 'privacy'">Privacy Policy</button>
+    <button type="button" [class.active]="activeTab === 'terms'" (click)="activeTab = 'terms'">Terms & Conditions</button>
+    <button type="button" [class.active]="activeTab === 'shipping'" (click)="activeTab = 'shipping'">Shipping Policy</button>
+  </div>
+
+  <form class="content-form" (ngSubmit)="save()">
+    @if (activeTab === 'brand') {
+      <div class="section-card">
+        <h2>Logo & Brand</h2>
+        <div class="field">
+          <label>Brand Name</label>
+          <input type="text" [(ngModel)]="form.brandName" name="brandName" placeholder="Poster Art" />
+        </div>
+        <div class="field">
+          <label>Website Logo</label>
+          <p class="hint">Any size image — automatically compressed (max 400×400) before saving.</p>
+          <input type="file" accept="image/*" (change)="onLogoSelected($event)" [disabled]="logoUploading" />
+          @if (logoUploading) {
+            <p class="hint">Compressing logo…</p>
+          }
+          @if (logoInfo) {
+            <p class="compress-ok">{{ logoInfo }}</p>
+          }
+          @if (form.logoUrl) {
+            <div class="logo-preview-row">
+              <img [src]="form.logoUrl" alt="Logo preview" class="logo-preview" />
+              <button type="button" class="btn-remove" (click)="removeLogo()">Remove Logo</button>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    @if (activeTab === 'seo') {
+      <div class="section-card">
+        <h2>SEO Settings</h2>
+        <div class="field">
+          <label>Page Title (browser tab + Google)</label>
+          <input type="text" [(ngModel)]="form.seoTitle" name="seoTitle" placeholder="Poster Art | Wall Posters..." />
+        </div>
+        <div class="field">
+          <label>Meta Description</label>
+          <textarea [(ngModel)]="form.seoDescription" name="seoDescription" rows="3" placeholder="Short description for search engines..."></textarea>
+          <small class="char-count">{{ form.seoDescription.length }} characters (aim for 120–160)</small>
+        </div>
+        <div class="field">
+          <label>Meta Keywords</label>
+          <textarea [(ngModel)]="form.seoKeywords" name="seoKeywords" rows="2" placeholder="posters, wall art, spiritual, mythology"></textarea>
+          <p class="hint">Comma-separated keywords</p>
+        </div>
+      </div>
+    }
+
+    @if (activeTab === 'footer') {
+      <div class="section-card">
+        <h2>Footer Section</h2>
+        <div class="field">
+          <label>Tagline</label>
+          <input type="text" [(ngModel)]="form.footerTagline" name="footerTagline" placeholder="Inspired by the Culture." />
+        </div>
+        <div class="field">
+          <label>Newsletter Title</label>
+          <input type="text" [(ngModel)]="form.newsletterTitle" name="newsletterTitle" />
+        </div>
+        <div class="field">
+          <label>Newsletter Text</label>
+          <input type="text" [(ngModel)]="form.newsletterText" name="newsletterText" />
+        </div>
+      </div>
+    }
+
+    @if (activeTab === 'contact') {
+      <div class="section-card">
+        <h2>Contact Page</h2>
+        <div class="field">
+          <label>Email *</label>
+          <input type="email" [(ngModel)]="form.contactEmail" name="contactEmail" placeholder="support@example.com" />
+        </div>
+        <div class="field">
+          <label>Phone *</label>
+          <input type="text" [(ngModel)]="form.contactPhone" name="contactPhone" placeholder="+91 98765 43210" />
+        </div>
+        <div class="field">
+          <label>Instagram</label>
+          <input type="text" [(ngModel)]="form.contactInstagram" name="contactInstagram" placeholder="@username" />
+        </div>
+        <div class="field">
+          <label>Shipping Note</label>
+          <input type="text" [(ngModel)]="form.contactShippingNote" name="contactShippingNote" />
+        </div>
+      </div>
+    }
+
+    @if (activeTab === 'refund') {
+      <div class="section-card">
+        <h2>Refund Policy Page</h2>
+        <div class="field">
+          <label>Page Content</label>
+          <textarea [(ngModel)]="form.refundPolicy" name="refundPolicy" rows="16" placeholder="Refund policy text..."></textarea>
+        </div>
+      </div>
+    }
+
+    @if (activeTab === 'privacy') {
+      <div class="section-card">
+        <h2>Privacy Policy Page</h2>
+        <div class="field">
+          <label>Page Content</label>
+          <textarea [(ngModel)]="form.privacyPolicy" name="privacyPolicy" rows="16"></textarea>
+        </div>
+      </div>
+    }
+
+    @if (activeTab === 'terms') {
+      <div class="section-card">
+        <h2>Terms and Conditions Page</h2>
+        <div class="field">
+          <label>Page Content</label>
+          <textarea [(ngModel)]="form.termsAndConditions" name="termsAndConditions" rows="16"></textarea>
+        </div>
+      </div>
+    }
+
+    @if (activeTab === 'shipping') {
+      <div class="section-card">
+        <h2>Shipping Policy Page</h2>
+        <div class="field">
+          <label>Page Content</label>
+          <textarea [(ngModel)]="form.shippingPolicy" name="shippingPolicy" rows="16"></textarea>
+        </div>
+      </div>
+    }
+
+    <button type="submit" class="btn-save">Save Changes</button>
+  </form>
+</div>

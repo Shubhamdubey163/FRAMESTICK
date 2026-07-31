@@ -1,0 +1,92 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <button class="menu-toggle" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()" aria-label="Toggle menu">
+      <span class="hamburger" [class.open]="menuOpen()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+
+    <a routerLink="/" class="logo" (click)="closeMenu()">
+      @if (logoUrl) {
+        <img [src]="logoUrl" [alt]="brandName" class="logo-img" />
+      } @else {
+        <span class="logo-icon">🎨</span>
+        <span class="logo-text">{{ brandName }}</span>
+      }
+    </a>
+
+    <nav class="desktop-nav" aria-label="Main navigation">
+      @for (item of navItems(); track item.id) {
+        <a
+          [routerLink]="item.route"
+          [fragment]="item.fragment"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: item.route === '/' && !item.fragment }"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <div class="header-actions">
+      <button class="action-btn" (click)="toggleSearch()" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </button>
+
+      <button class="action-btn cart-btn" (click)="openCart()" aria-label="Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        @if (cartService.itemCount() > 0) {
+          <span class="cart-badge">{{ cartService.itemCount() }}</span>
+        }
+      </button>
+    </div>
+  </div>
+
+  @if (searchOpen()) {
+    <div class="search-bar">
+      <div class="container search-bar-inner">
+        <input
+          type="search"
+          placeholder="Search posters, combos, skins..."
+          class="search-input"
+          [(ngModel)]="searchQuery"
+          (keydown)="onSearchKeydown($event)"
+          autofocus
+        />
+        <button type="button" class="search-submit" (click)="submitSearch()">Search</button>
+      </div>
+    </div>
+  }
+
+  @if (menuOpen()) {
+    <div class="mobile-overlay" (click)="closeMenu()"></div>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <div class="mobile-nav-header">
+        <span class="mobile-nav-title">Menu</span>
+        <button class="close-btn" (click)="closeMenu()" aria-label="Close menu">✕</button>
+      </div>
+      @for (item of navItems(); track item.id) {
+        <a
+          [routerLink]="item.route"
+          [fragment]="item.fragment"
+          (click)="closeMenu()"
+        >
+          {{ item.label }}
+        </a>
+      }
+      <div class="mobile-region">
+        <span>Country/region</span>
+        <strong>India | INR ₹</strong>
+      </div>
+    </nav>
+  }
+</header>

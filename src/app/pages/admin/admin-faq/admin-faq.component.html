@@ -1,0 +1,65 @@
+<div class="admin-page">
+  <div class="page-header row">
+    <div>
+      <h1>Manage FAQ</h1>
+      <p>Add, edit, or remove FAQ questions and answers shown on the website</p>
+    </div>
+    <button type="button" class="btn-reset" (click)="reset()">Reset Default</button>
+  </div>
+
+  @if (success) {
+    <div class="alert success">{{ success }}</div>
+  }
+  @if (error) {
+    <div class="alert error">{{ error }}</div>
+  }
+
+  <div class="add-card">
+    <h2>Add FAQ</h2>
+    <div class="field">
+      <label>Question *</label>
+      <input type="text" [(ngModel)]="newQuestion" placeholder="e.g. What is the delivery time?" />
+    </div>
+    <div class="field">
+      <label>Answer *</label>
+      <textarea [(ngModel)]="newAnswer" rows="3" placeholder="Write the answer here..."></textarea>
+    </div>
+    <button type="button" class="btn-add" (click)="addFaq()">Add FAQ</button>
+  </div>
+
+  <div class="list">
+    @for (faq of faqs; track faq.id; let i = $index) {
+      <div class="item-card">
+        <span class="order">{{ i + 1 }}</span>
+
+        <div class="item-body">
+          @if (isEditing(faq.id)) {
+            <div class="field">
+              <label>Question</label>
+              <input type="text" [(ngModel)]="editQuestion" />
+            </div>
+            <div class="field">
+              <label>Answer</label>
+              <textarea [(ngModel)]="editAnswer" rows="3"></textarea>
+            </div>
+          } @else {
+            <strong class="q">{{ faq.question }}</strong>
+            <p class="a">{{ faq.answer }}</p>
+          }
+        </div>
+
+        <div class="item-actions">
+          @if (isEditing(faq.id)) {
+            <button type="button" class="btn-edit save" (click)="saveEdit(faq.id)">Save</button>
+            <button type="button" class="btn-edit cancel" (click)="cancelEdit()">Cancel</button>
+          } @else {
+            <button type="button" class="btn-edit" (click)="startEdit(faq)">Edit</button>
+            <button type="button" (click)="moveUp(faq.id)" [disabled]="i === 0">↑</button>
+            <button type="button" (click)="moveDown(faq.id)" [disabled]="i === faqs.length - 1">↓</button>
+            <button type="button" class="del" (click)="deleteFaq(faq)">✕</button>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>

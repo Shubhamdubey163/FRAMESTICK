@@ -1,0 +1,110 @@
+<div class="admin-page">
+  <div class="page-header row">
+    <div>
+      <h1>Arrange Sections</h1>
+      <p>Control which sections show on homepage and their order</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn-add-section" (click)="openAddForm()">+ Add Section</button>
+      <button class="btn-reset" (click)="reset()">Reset Default</button>
+    </div>
+  </div>
+
+  @if (success) {
+    <div class="alert success">{{ success }}</div>
+  }
+
+  @if (showAddForm) {
+    <div class="add-card">
+      <h2>Add New Section</h2>
+      <p class="add-hint">Title + category choose karo — home pe us category ke products dikhenge (carousel). View All usi category page pe le jayega.</p>
+      <div class="edit-fields">
+        <div class="field">
+          <label>Section Title *</label>
+          <input type="text" [(ngModel)]="addForm.title" placeholder="e.g. Bottles, Stickers Sale" />
+        </div>
+        <div class="field">
+          <label>Subtitle (optional)</label>
+          <input type="text" [(ngModel)]="addForm.subtitle" placeholder="e.g. New arrivals" />
+        </div>
+        <div class="field">
+          <label>Products Category *</label>
+          <select [(ngModel)]="addForm.category">
+            @for (cat of categoryOptions; track cat.value) {
+              <option [value]="cat.value">{{ cat.label }}</option>
+            }
+          </select>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" [(ngModel)]="addForm.showRating" />
+          Show star ratings on products
+        </label>
+      </div>
+      <div class="add-actions">
+        <button type="button" class="btn-edit save" (click)="saveAdd()">Save Section</button>
+        <button type="button" class="btn-edit cancel" (click)="cancelAdd()">Cancel</button>
+      </div>
+    </div>
+  }
+
+  <div class="sections-list">
+    @for (section of sections; track section.id; let i = $index) {
+      <div class="section-card" [class.disabled]="!section.enabled">
+        <div class="section-order">{{ i + 1 }}</div>
+
+        <div class="section-body">
+          @if (isEditing(section.id)) {
+            <div class="edit-fields">
+              <div class="field">
+                <label>Section Title</label>
+                <input type="text" [(ngModel)]="editForm.title" placeholder="Section title" />
+              </div>
+              <div class="field">
+                <label>Subtitle (optional)</label>
+                <input type="text" [(ngModel)]="editForm.subtitle" placeholder="e.g. Glass Finish | Durable" />
+              </div>
+              <div class="field">
+                <label>Products Category</label>
+                <select [(ngModel)]="editForm.category">
+                  @for (cat of categoryOptions; track cat.value) {
+                    <option [value]="cat.value">{{ cat.label }}</option>
+                  }
+                </select>
+              </div>
+              <label class="checkbox-row">
+                <input type="checkbox" [(ngModel)]="editForm.showRating" />
+                Show star ratings on products
+              </label>
+            </div>
+          } @else {
+            <span class="display-title">{{ section.title }}</span>
+            @if (section.subtitle) {
+              <span class="display-subtitle">{{ section.subtitle }}</span>
+            }
+            <span class="section-meta">{{ getCategoryLabel(section.category) }} · {{ section.collectionSlug }}</span>
+          }
+        </div>
+
+        <div class="section-actions">
+          @if (isEditing(section.id)) {
+            <button type="button" class="btn-edit save" (click)="saveEdit(section)">Save</button>
+            <button type="button" class="btn-edit cancel" (click)="cancelEdit()">Cancel</button>
+          } @else {
+            <button type="button" class="btn-edit" (click)="startEdit(section)">Edit</button>
+            <label class="toggle">
+              <input type="checkbox" [checked]="section.enabled" (change)="toggle(section.id)" />
+              <span>{{ section.enabled ? 'Visible' : 'Hidden' }}</span>
+            </label>
+            <div class="move-btns">
+              <button (click)="moveUp(section.id)" [disabled]="i === 0" title="Move up">↑</button>
+              <button (click)="moveDown(section.id)" [disabled]="i === sections.length - 1" title="Move down">↓</button>
+              <button class="del" (click)="deleteSection(section)" title="Delete section">✕</button>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <p class="hint">Changes apply instantly on website. Refresh homepage to see new section.</p>
+</div>

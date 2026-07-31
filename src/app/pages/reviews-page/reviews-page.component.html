@@ -1,0 +1,42 @@
+<div class="reviews-page">
+  <div class="reviews-hero">
+    <div class="container">
+      <h1 class="page-title">Reviews</h1>
+      <div class="reviews-summary">
+        <span class="stars">★★★★★</span>
+        <span class="count">{{ totalReviews }} Reviews</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-body">
+    <div class="container-wide">
+      <div class="reviews-masonry">
+        @for (review of visibleReviews; track review.id) {
+          <article class="review-card">
+            <div class="review-photo">
+              <img [src]="review.photo" [alt]="review.name + ' review'" loading="lazy" />
+            </div>
+            <div class="review-content">
+              <div class="reviewer-row">
+                <strong class="name">{{ review.name }}</strong>
+                @if (review.verified !== false) {
+                  <span class="verified" title="Verified buyer">✓</span>
+                }
+              </div>
+              <span class="date">{{ review.date }}</span>
+              <div class="card-stars">★★★★★</div>
+              <p class="review-text">{{ review.text }}</p>
+            </div>
+          </article>
+        }
+      </div>
+
+      @if (hasMore) {
+        <div class="load-more-wrap">
+          <button class="load-more-btn" (click)="loadMore()">Load More</button>
+        </div>
+      }
+    </div>
+  </div>
+</div>

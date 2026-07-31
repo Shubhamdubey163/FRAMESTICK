@@ -1,0 +1,53 @@
+.page-submenu {
+  background: var(--secondary-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+
+  .submenu-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--light-grey);
+    margin-bottom: 12px;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: var(--white);
+    font-size: 0.9rem;
+    transition: background 0.2s, color 0.2s;
+
+    &:hover {
+      background: rgba(247, 204, 39, 0.1);
+      color: var(--primary-yellow);
+    }
+
+    &.active {
+      background: rgba(247, 204, 39, 0.15);
+      color: var(--primary-yellow);
+      font-weight: 600;
+    }
+  }
+
+  .child-item a {
+    padding-left: 24px;
+    font-size: 0.85rem;
+  }
+
+  .parent-item a {
+    font-weight: 700;
+  }
+}

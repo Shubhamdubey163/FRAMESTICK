@@ -1,0 +1,189 @@
+@if (cartService.isOpen()) {
+  <div class="cart-overlay" (click)="close()"></div>
+
+  <aside class="cart-drawer" [class.open]="cartService.isOpen()">
+    <!-- Header -->
+    <div class="drawer-header">
+      <h2>Cart</h2>
+      <button class="close-btn" (click)="close()">
+        <span>✕</span> Close
+      </button>
+    </div>
+
+  @if (activeTab() === 'cart') {
+    @if (lastOrderId()) {
+      <div class="order-success">
+        <div class="success-icon">✓</div>
+        <h3>Order Placed Successfully</h3>
+        <p>
+          Your order has been received and is pending confirmation.
+          You will be notified once it has been reviewed.
+        </p>
+        <p class="order-id">Order ID: <strong>{{ lastOrderId() }}</strong></p>
+        <a [routerLink]="['/order-status', lastOrderId()]" class="btn-status" (click)="close()">Track Order Status</a>
+        <button class="btn-continue" (click)="clearOrderSuccess(); close()">Continue Shopping</button>
+      </div>
+    } @else {
+    <!-- Discount Progress -->
+    <div class="discount-bar">
+      <p class="discount-msg">{{ cartService.discountProgress().message }}</p>
+      <div class="progress-track">
+        <div class="progress-fill" [style.width.%]="progressPercent"></div>
+        <div class="milestones">
+          <span class="milestone" [class.reached]="cartService.itemCount() >= 6">🎁 20% Off</span>
+          <span class="milestone" [class.reached]="cartService.itemCount() >= 10">🎁 30% Off</span>
+          <span class="milestone" [class.reached]="cartService.itemCount() >= 14">🎁 40% Off</span>
+          <span class="milestone" [class.reached]="cartService.itemCount() >= 20">🎁 50% Off</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Items -->
+    <div class="cart-body">
+      @if (cartService.cartItems().length === 0) {
+        <div class="empty-cart">
+          <p>Your cart is empty</p>
+          <button class="btn-primary" (click)="close()">Continue shopping</button>
+        </div>
+      } @else {
+        @for (item of cartService.cartItems(); track item.id) {
+          <div class="cart-item">
+            <button class="remove-btn" (click)="removeItem(item.id)" aria-label="Remove">✕</button>
+            <img [src]="item.image" [alt]="item.title" class="item-image" />
+            <div class="item-details">
+              <h4 class="item-title">{{ item.title }}</h4>
+              <p class="item-size">{{ item.size.label }} | {{ item.size.dimensions }}</p>
+              <div class="item-bottom">
+                <div class="qty-control">
+                  <button (click)="decreaseQty(item.id, item.quantity)">−</button>
+                  <span>{{ item.quantity }}</span>
+                  <button (click)="increaseQty(item.id, item.quantity)">+</button>
+                </div>
+                <div class="item-price">
+                  @if (item.originalPrice) {
+                    <span class="old">INR {{ formatPrice(item.originalPrice) }}</span>
+                  }
+                  <span class="current">INR {{ formatPrice(item.price * item.quantity) }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Upsell -->
+        <div class="upsell-section">
+          <p class="upsell-title">You may also like...</p>
+          <div class="upsell-card">
+            <img [src]="upsell.image" [alt]="upsell.title" />
+            <div class="upsell-info">
+              <p>{{ upsell.title | slice:0:50 }}...</p>
+              <span class="upsell-price">INR {{ formatPrice(upsell.price) }}</span>
+            </div>
+            <button class="upsell-add" (click)="addUpsell()">Add</button>
+          </div>
+        </div>
+
+        <!-- Glue addon -->
+        <label class="addon-row">
+          <img [src]="glueAddon.image" alt="Glue tape" />
+          <span>{{ glueAddon.title }}</span>
+          <input
+            type="checkbox"
+            [checked]="glueSelected()"
+            (change)="glueSelected.set(!glueSelected())"
+          />
+        </label>
+
+        <!-- Coupon -->
+        <div class="coupon-box">
+          <p class="coupon-label">Have a coupon code?</p>
+          @if (cartService.appliedCouponInfo(); as coupon) {
+            <div class="coupon-applied">
+              <span>✓ {{ coupon.code }} — {{ coupon.percent }}% off</span>
+              <button type="button" (click)="clearCoupon()">Remove</button>
+            </div>
+          } @else {
+            <div class="coupon-row">
+              <input
+                type="text"
+                [(ngModel)]="couponInput"
+                placeholder="Enter code"
+                (keydown.enter)="applyCoupon()"
+              />
+              <button type="button" class="coupon-apply" (click)="applyCoupon()">Apply</button>
+            </div>
+            @if (cartService.couponError()) {
+              <p class="coupon-error">{{ cartService.couponError() }}</p>
+            }
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Footer -->
+    @if (cartService.cartItems().length > 0) {
+      <div class="drawer-footer">
+        @if (cartService.discountAmount() > 0) {
+          <div class="total-row sub">
+            <span>Subtotal</span>
+            <span>INR {{ formatPrice(cartService.subtotal()) }}</span>
+          </div>
+          <div class="total-row discount">
+            <span>Discount ({{ cartService.effectiveDiscountPercent() }}%)</span>
+            <span>− INR {{ formatPrice(cartService.discountAmount()) }}</span>
+          </div>
+        }
+        <div class="total-row">
+          <span class="total-label">Total</span>
+          <span class="total-amount">
+            INR {{ formatPrice(cartPayable) }}
+          </span>
+        </div>
+        <button class="checkout-btn" (click)="checkout()">
+          <div class="checkout-text">
+            <span class="checkout-main">Checkout</span>
+            <span class="checkout-sub">Extra 5% off on Prepaid Orders</span>
+          </div>
+          <div class="checkout-icons">
+            <span class="pay-icon">UPI</span>
+            <span class="pay-icon">GPay</span>
+            <span class="arrow">→</span>
+          </div>
+        </button>
+      </div>
+    }
+    }
+  } @else {
+    <div class="offers-tab">
+      @for (offer of visibleOffers; track offer.id) {
+        <div class="offer-card" [class.highlight]="!!offer.discountPercent && offer.discountPercent >= 40">
+          <h3>{{ offer.text }}</h3>
+          @if (offer.discountPercent) {
+            <p>{{ offer.discountPercent }}% off when unlocked / applied</p>
+          }
+        </div>
+      }
+      @if (visibleOffers.length === 0) {
+        <p class="upi-note">No public offers right now. Check back soon!</p>
+      }
+      <p class="upi-note">Extra 5% off on UPI / Prepaid orders</p>
+    </div>
+  }
+
+    <!-- Bottom Tabs -->
+    <div class="drawer-tabs">
+      <button
+        [class.active]="activeTab() === 'cart'"
+        (click)="activeTab.set('cart')"
+      >
+        🛒 Cart
+      </button>
+      <button
+        [class.active]="activeTab() === 'offers'"
+        (click)="activeTab.set('offers')"
+      >
+        🎁 Offers
+      </button>
+    </div>
+  </aside>
+}

@@ -1,0 +1,27 @@
+<section class="page-section">
+  <div class="container">
+    <h1>FAQ & Support</h1>
+    <p class="subtitle">Find answers to common questions about our products and services.</p>
+
+    <div class="faq-list">
+      @for (faq of faqs; track faq.id; let i = $index) {
+        <div class="faq-item" [class.open]="openIndex === i">
+          <button class="faq-question" (click)="toggle(i)">
+            <span>{{ faq.question }}</span>
+            <span class="faq-icon">{{ openIndex === i ? '−' : '+' }}</span>
+          </button>
+          @if (openIndex === i) {
+            <div class="faq-answer">
+              <p>{{ faq.answer }}</p>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="faq-cta">
+      <p>Still have questions?</p>
+      <a routerLink="/contact" class="btn-primary">Contact Us</a>
+    </div>
+  </div>
+</section>

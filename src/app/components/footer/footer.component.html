@@ -1,0 +1,67 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        @if (content.logoUrl) {
+          <img [src]="content.logoUrl" [alt]="content.brandName" class="footer-logo" />
+        } @else {
+          <h3>{{ content.brandName || 'FRAMESTICK' }}</h3>
+        }
+        <p class="tagline">{{ content.footerTagline }}</p>
+        <div class="payment-methods">
+          
+          <div class="payment-icons">
+            <span class="pay-icon">UPI</span>
+            <span class="pay-icon">VISA</span>
+            <span class="pay-icon">MC</span>
+            <span class="pay-icon">COD</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick links</h4>
+        <ul>
+          <li><a routerLink="/contact">Contact</a></li>
+          <li><a routerLink="/privacy-policy">Privacy Policy</a></li>
+          <li><a routerLink="/shipping-policy">Shipping Policy</a></li>
+          <li><a routerLink="/terms-and-conditions">Terms and Conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Shop</h4>
+        <ul>
+          <li><a routerLink="/collection/posters">Posters</a></li>
+          <li><a routerLink="/collection/combos">Combos</a></li>
+          <li><a routerLink="/collection/split-posters">Split Posters</a></li>
+          <li><a routerLink="/collection/kids">Kids</a></li>
+          <li><a routerLink="/collection/stickers">Stickers</a></li>
+          <li><a routerLink="/collection/wall-frames">Wall Frames</a></li>
+          <li><a routerLink="/collection/laptop-skins">Laptop Skins</a></li>
+          <li><a routerLink="/collection/mobile-skins">Mobile Skins</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>{{ content.newsletterTitle }}</h4>
+        <p>{{ content.newsletterText }}</p>
+        <form class="newsletter-form" (submit)="$event.preventDefault()">
+          <input type="email" placeholder="Your email" />
+          <button type="submit" class="btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {{ currentYear }}, {{ content.brandName || 'FRAMESTICK' }}. All rights reserved.</p>
+      <div class="footer-legal">
+        <a routerLink="/refund-policy">Refund policy</a>
+        <a routerLink="/privacy-policy">Privacy policy</a>
+        <a routerLink="/terms-and-conditions">Terms of service</a>
+        <a routerLink="/shipping-policy">Shipping policy</a>
+        <a routerLink="/contact">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>

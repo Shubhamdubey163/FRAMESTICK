@@ -1,0 +1,99 @@
+<div class="admin-shell" [class.sidebar-collapsed]="!sidebarOpen">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      @if (logoUrl) {
+        <img [src]="logoUrl" [alt]="brandName" class="brand-logo" />
+      } @else {
+        <span class="brand-icon">🎨</span>
+      }
+      <div class="brand-text">
+        <small>Admin Panel</small>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <p class="nav-label">MENU</p>
+
+      <a routerLink="/admin/dashboard" routerLinkActive="active">
+        <span class="nav-icon">📊</span>
+        <span class="nav-text">Dashboard</span>
+      </a>
+
+      <a routerLink="/admin/products" routerLinkActive="active">
+        <span class="nav-icon">📦</span>
+        <span class="nav-text">Products</span>
+      </a>
+
+      <a routerLink="/admin/products/add" routerLinkActive="active">
+        <span class="nav-icon">➕</span>
+        <span class="nav-text">Add Product</span>
+      </a>
+
+      <a routerLink="/admin/menus" routerLinkActive="active">
+        <span class="nav-icon">🔗</span>
+        <span class="nav-text">Manage Menu</span>
+      </a>
+
+      <a routerLink="/admin/faq" routerLinkActive="active">
+        <span class="nav-icon">❓</span>
+        <span class="nav-text">Manage FAQ</span>
+      </a>
+
+      <a routerLink="/admin/submenus" routerLinkActive="active">
+        <span class="nav-icon">📂</span>
+        <span class="nav-text">Subcategory</span>
+      </a>
+
+      <a routerLink="/admin/banners" routerLinkActive="active">
+        <span class="nav-icon">🖼️</span>
+        <span class="nav-text">Banners</span>
+      </a>
+
+      <a routerLink="/admin/offers" routerLinkActive="active">
+        <span class="nav-icon">🏷️</span>
+        <span class="nav-text">Top Offers</span>
+      </a>
+
+      <a routerLink="/admin/content" routerLinkActive="active">
+        <span class="nav-icon">📄</span>
+        <span class="nav-text">Logo, SEO & Pages</span>
+      </a>
+
+      <a routerLink="/admin/sections" routerLinkActive="active">
+        <span class="nav-icon">📋</span>
+        <span class="nav-text">Arrange Sections</span>
+      </a>
+
+      <a routerLink="/admin/change-password" routerLinkActive="active">
+        <span class="nav-icon">🔑</span>
+        <span class="nav-text">Change Password</span>
+      </a>
+
+      <button type="button" class="view-site" (click)="openWebsite()">
+        <span class="nav-icon">🌐</span>
+        <span class="nav-text">View Website</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <p class="user">{{ auth.currentUser()?.username }}</p>
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger" (click)="toggleSidebar()" aria-label="Toggle menu">☰</button>
+        <span class="topbar-title">ADMIN</span>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="topbar-link" (click)="openWebsite()">Open Website ↗</button>
+        <button class="topbar-link signout" (click)="logout()">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <router-outlet />
+    </main>
+  </div>
+</div>

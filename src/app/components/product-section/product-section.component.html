@@ -1,0 +1,45 @@
+<section class="product-section" [id]="sectionId">
+  <div class="container">
+    <h2 class="section-title">{{ title }}</h2>
+    @if (subtitle) {
+      <p class="section-subtitle">{{ subtitle }}</p>
+    }
+
+    <div class="carousel-wrapper">
+      @if (totalPages > 1) {
+        <button class="nav-btn prev" (click)="prev()" [disabled]="currentPage === 0" aria-label="Previous">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+      }
+
+      <div class="product-grid">
+        @for (product of visibleProducts; track product.id) {
+          <app-product-card [product]="product" [showRating]="showRating" />
+        }
+      </div>
+
+      @if (totalPages > 1) {
+        <button class="nav-btn next" (click)="next()" [disabled]="currentPage >= totalPages - 1" aria-label="Next">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      }
+    </div>
+
+    @if (totalPages > 1) {
+      <p class="page-indicator">{{ currentPage + 1 }} / {{ totalPages }}</p>
+    }
+
+    @if (showViewAll && (viewAllLink || collectionSlug)) {
+      <div class="view-all">
+        <a
+          [routerLink]="viewAllLink || ['/collection', collectionSlug]"
+          class="btn-outline"
+        >View all</a>
+      </div>
+    }
+  </div>
+</section>
