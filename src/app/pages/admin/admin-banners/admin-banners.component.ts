@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BannerStoreService } from '../../../services/banner-store.service';
 import { ConfirmDialogService } from '../../../services/confirm-dialog.service';
-import { HomeBanner } from '../../../models/admin.model';
+import { BannerSlideDirection, BannerSliderSettings, HomeBanner } from '../../../models/admin.model';
 import { COLLECTIONS } from '../../../data/dummy-data';
 
 @Component({
@@ -22,6 +22,15 @@ export class AdminBannersComponent {
   imagePreview = '';
   previewBanner: HomeBanner | null = null;
 
+  sliderForm: BannerSliderSettings = this.store.getSettings();
+
+  directions: { value: BannerSlideDirection; label: string }[] = [
+    { value: 'left', label: 'Left se (←)' },
+    { value: 'right', label: 'Right se (→)' },
+    { value: 'up', label: 'Bottom se up (↑)' },
+    { value: 'down', label: 'Top se down (↓)' },
+  ];
+
   form = {
     title: '',
     image: '',
@@ -30,6 +39,36 @@ export class AdminBannersComponent {
 
   refresh(): void {
     this.banners = this.store.getAll();
+    this.sliderForm = this.store.getSettings();
+  }
+
+  saveSliderSettings(): void {
+    this.error = '';
+    this.success = '';
+    const secs = Number(this.sliderForm.intervalSeconds);
+    const width = Number(this.sliderForm.width);
+    const height = Number(this.sliderForm.height);
+    if (!Number.isFinite(secs) || secs < 1 || secs > 60) {
+      this.error = 'Interval must be between 1 and 60 seconds';
+      return;
+    }
+    if (!Number.isFinite(width) || width < 320 || width > 4000) {
+      this.error = 'Width must be between 320 and 4000 px';
+      return;
+    }
+    if (!Number.isFinite(height) || height < 120 || height > 2000) {
+      this.error = 'Height must be between 120 and 2000 px';
+      return;
+    }
+    this.store.updateSettings({
+      intervalSeconds: secs,
+      direction: this.sliderForm.direction,
+      width: Math.round(width),
+      height: Math.round(height),
+    });
+    this.success = 'Slider settings saved — homepage updates instantly.';
+    this.refresh();
+    setTimeout(() => (this.success = ''), 2500);
   }
 
   onImageSelected(event: Event): void {
@@ -47,7 +86,6 @@ export class AdminBannersComponent {
     reader.onload = () => {
       this.form.image = reader.result as string;
       this.imagePreview = this.form.image;
-      this.error = '';
     };
     reader.readAsDataURL(file);
   }

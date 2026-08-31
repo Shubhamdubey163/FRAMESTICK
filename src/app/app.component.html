@@ -1,6 +1,8 @@
 @if (!isAdminRoute()) {
-  <app-top-marquee />
-  <app-header />
+  <div class="site-chrome">
+    <app-top-marquee class="chrome-marquee" />
+    <app-header class="chrome-header" />
+  </div>
 }
 <main [class.admin-main]="isAdminRoute()">
   <router-outlet />

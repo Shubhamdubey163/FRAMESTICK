@@ -4,6 +4,25 @@
   min-height: 100vh;
 }
 
+/* Desktop: offers on top. Mobile: header first, offers below header. */
+.site-chrome {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  z-index: 110;
+
+  @media (max-width: 1023px) {
+    .chrome-header {
+      order: 1;
+    }
+
+    .chrome-marquee {
+      order: 2;
+    }
+  }
+}
+
 main {
   flex: 1;
 

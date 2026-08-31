@@ -2,13 +2,65 @@
   <div class="page-header row">
     <div>
       <h1>Manage Banners</h1>
-      <p>Homepage banner carousel — 3 visible, auto scroll</p>
+      <p>Homepage slider — default size 1974×941 (panel se change)</p>
     </div>
     <button class="btn-reset" (click)="reset()">Reset Default</button>
   </div>
 
   @if (success) { <div class="alert success">{{ success }}</div> }
   @if (error) { <div class="alert error">{{ error }}</div> }
+
+  <div class="add-card settings-card">
+    <h2>Slider Settings</h2>
+    <div class="add-form">
+      <div class="field">
+        <label>Change every (seconds)</label>
+        <input
+          type="number"
+          [(ngModel)]="sliderForm.intervalSeconds"
+          name="intervalSeconds"
+          min="1"
+          max="60"
+          step="1"
+        />
+        <small class="hint">1–60 sec — kitni der baad next banner</small>
+      </div>
+      <div class="field">
+        <label>Slide direction</label>
+        <select [(ngModel)]="sliderForm.direction" name="direction">
+          @for (d of directions; track d.value) {
+            <option [value]="d.value">{{ d.label }}</option>
+          }
+        </select>
+        <small class="hint">Left / Right / Top / Bottom se aaye</small>
+      </div>
+      <div class="field">
+        <label>Banner width (px)</label>
+        <input
+          type="number"
+          [(ngModel)]="sliderForm.width"
+          name="bannerWidth"
+          min="320"
+          max="4000"
+          step="1"
+        />
+        <small class="hint">Default 1974</small>
+      </div>
+      <div class="field">
+        <label>Banner height (px)</label>
+        <input
+          type="number"
+          [(ngModel)]="sliderForm.height"
+          name="bannerHeight"
+          min="120"
+          max="2000"
+          step="1"
+        />
+        <small class="hint">Default 941 — screen pe fit rehta hai</small>
+      </div>
+      <button type="button" class="btn-add" (click)="saveSliderSettings()">Save Slider Settings</button>
+    </div>
+  </div>
 
   <div class="add-card">
     <h2>Add Banner</h2>
@@ -29,9 +81,10 @@
         </select>
       </div>
       <div class="field full">
-        <label>Banner Image *</label>
+        <label>Banner Image * (best: {{ sliderForm.width }}×{{ sliderForm.height }} px)</label>
         <input type="file" accept="image/*" (change)="onImageSelected($event)" />
         <input type="url" [(ngModel)]="form.image" placeholder="Or paste image URL" class="url-input" (ngModelChange)="onUrlChange()" />
+        <small class="hint">Recommended {{ sliderForm.width }}×{{ sliderForm.height }}. Koi bhi size upload — site pe same frame me dikhega.</small>
         @if (imagePreview || form.image) {
           <div class="thumb-row">
             <img class="preview-thumb" [src]="imagePreview || form.image" alt="Preview" />

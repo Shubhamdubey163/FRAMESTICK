@@ -98,6 +98,20 @@ export interface HomeBanner {
   order: number;
 }
 
+/** Homepage banner auto-slider settings (admin-controlled) */
+export type BannerSlideDirection = 'left' | 'right' | 'up' | 'down';
+
+export interface BannerSliderSettings {
+  /** Seconds each banner stays before changing */
+  intervalSeconds: number;
+  /** Slide animation direction */
+  direction: BannerSlideDirection;
+  /** Design frame width in px (e.g. 1974) */
+  width: number;
+  /** Design frame height in px (e.g. 941) */
+  height: number;
+}
+
 export interface CustomPage {
   id: string;
   slug: string;
